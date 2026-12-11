@@ -1,0 +1,11 @@
+load("//:defs.bzl", "helm_import")
+
+# `:simple` imported as a prebuilt .tgz, the way `helm_import_repository`
+# imports a downloaded chart. It is named `simple` so that it is pushed under
+# the same chart name.
+helm_import(
+    name = "simple",
+    chart = "//tests/helm_oci_manifest:simple",
+    version = "0.1.0",
+    visibility = ["//tests/helm_oci_manifest:__pkg__"],
+)

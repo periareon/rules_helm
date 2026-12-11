@@ -188,3 +188,18 @@ func TestRegistryURLForms(t *testing.T) {
 		}
 	}
 }
+
+// TestImportedChart expects a `helm_import` chart to push the manifest that
+// `helm push` sends for the same .tgz.
+func TestImportedChart(t *testing.T) {
+	const ref = "localhost:5051/imported/simple:0.1.0"
+	charts := deploy(t, "DEPLOY_IMPORTED")
+	p, ok := charts[ref]
+	if !ok || len(charts) != 1 {
+		t.Fatalf("DEPLOY_IMPORTED pushed %v, want only %s", charts, ref)
+	}
+	checkChart(t, p, "SIMPLE_CHART", "SIMPLE_DIGEST")
+	if want := readRunfile(t, "HELM_PUSH_MANIFEST"); !bytes.Equal(p.raw, want) {
+		t.Errorf("manifest = %s\nwant %s", p.raw, want)
+	}
+}
