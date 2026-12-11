@@ -24,6 +24,7 @@ helm_chart(
     }),
     tags = ["no-helm-lint"],
     values_json = json.encode({}),
+    visibility = ["//tests/helm_oci_manifest/imported:__pkg__"],
 )
 
 # `{{` in a description, an annotation value and an annotation key. All three
@@ -119,6 +120,21 @@ multi_deploy(
     target_compatible_with = EXCLUDE_WINDOWS,
 )
 
+# An imported chart has no build time. Its fixed `created` must give the same
+# manifest as `:simple`, whose chart has no `created` annotation either.
+helm_oci_manifest(
+    name = "imported.oci_manifest",
+    chart = "//tests/helm_oci_manifest/imported:simple",
+    registry_url = "oci://localhost:5051/imported",
+    target_compatible_with = EXCLUDE_WINDOWS,
+)
+
+multi_deploy(
+    name = "deploy_imported",
+    operations = [":imported.oci_manifest"],
+    target_compatible_with = EXCLUDE_WINDOWS,
+)
+
 # The `simple.helm_push_*.golden` files are what a real `helm push` of
 # `:simple` sends. To regenerate them after `:simple`'s .tgz changes, run
 # `crane registry serve --address localhost:5051`, set the .tgz mtime to the
@@ -132,6 +148,7 @@ go_test(
         "simple.helm_push_config.golden",
         "simple.helm_push_manifest.golden",
         ":deploy",
+        ":deploy_imported",
         ":deploy_trailing_slash",
         ":deploy_url_file",
         ":plus",
@@ -143,6 +160,7 @@ go_test(
     ],
     env = {
         "DEPLOY": "$(rlocationpath :deploy)",
+        "DEPLOY_IMPORTED": "$(rlocationpath :deploy_imported)",
         "DEPLOY_TRAILING_SLASH": "$(rlocationpath :deploy_trailing_slash)",
         "DEPLOY_URL_FILE": "$(rlocationpath :deploy_url_file)",
         "HELM_PUSH_CONFIG": "$(rlocationpath simple.helm_push_config.golden)",

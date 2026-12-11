@@ -11,6 +11,10 @@ def _helm_import_impl(ctx):
     ctx.actions.write(
         output = metadata_output,
         content = json.encode_indent(struct(
+            # `helm_oci_manifest` and `helm_push` require `created`. A prebuilt
+            # chart has no build time, so the epoch keeps the pushed manifest
+            # reproducible, as `helm_package` does by default.
+            created = "1970-01-01T00:00:00Z",
             name = ctx.label.name,
             version = ctx.attr.version,
         ), indent = " " * 4),
