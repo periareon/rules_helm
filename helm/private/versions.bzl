@@ -671,4 +671,14 @@ HELM_VERSIONS = {
         "linux-ppc64le": "sha256-X/fV6m85bBXzz9o/uOyw7LGxG8KDeFretV7vssYuC9o=",
         "windows-amd64": "sha256-ME6hY8zk2a0U4YnAGEbGo03pz9/khTauVLLouniE5nw=",
     },
+    "4.3.3": {
+        "darwin-amd64": "sha256-VQdlPchMbfA4AiQURkhnd7Qhc36hXPFvW8WduLMSRP4=",
+        "darwin-arm64": "sha256-+RWa/KiVLiXn/U+bdLB8tAKxGmw4xTZvkwz9LvJ/VGI=",
+        "linux-amd64": "sha256-bN955o2jNeZ/YVyJyf8JD/RzPb/vXuj9X5P/vddGBlY=",
+        "linux-arm": "sha256-dH06IBOH8GfCY8Sh9CYiFftEhENMOf6D8Ujf4xh3bHs=",
+        "linux-arm64": "sha256-Tfh7LrY2ABhblg77PrFlJOTMUKAWVVWUNjn65MpGJjc=",
+        "linux-i386": "sha256-sx2ePKcnHirCmQIuayjNNk1ew8g6g0az6dZt2gpDD5E=",
+        "linux-ppc64le": "sha256-Wqxj3eX2S6GGmFtEEKBOWCyvogCaP79MNkfcET16SYI=",
+        "windows-amd64": "sha256-unHf1yBY+DP9vaNCyGea/pNOVoW0U8itte6jLtVrjRg=",
+    },
 }
